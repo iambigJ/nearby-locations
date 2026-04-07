@@ -1,0 +1,77 @@
+# VSCode --------------------------------------------------------------------
+**/.vscode/*
+**/.VSCode*
+!**/.vscode/settings.json
+!**/.vscode/tasks.json
+!**/.vscode/launch.json
+!**/.vscode/extensions.json
+!**/.vscode/*.code-snippets
+!**/.vscode/workspaces
+
+*/*.code-workspace
+
+.history/
+*.vsix
+# VSCode --------------------------------------------------------------------
+
+# Excutables
+**/__debug_*
+
+# Mars ----------------------------------------------------------------------
+/log
+**/service/reports
+# Mars ----------------------------------------------------------------------
+
+# Backend -------------------------------------------------------------------
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+*.local
+
+*.out
+coverage.html
+
+vendor
+# Backend -------------------------------------------------------------------
+tmp
+
+# Frontend ------------------------------------------------------------------
+**/proxy.json
+main/webapp/frontend/
+logistics/webapp/frontend/
+financial/webapp/frontend/
+
+gl-eslint-code-quality-report.json
+gl-eslint-code-quality-report.json.backup
+.eslintcachestore
+
+**/dist
+
+node_modules
+
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+# Frontend ------------------------------------------------------------------
+*.exe
+*.log
+*.out
+.idea
+/cover.html
+
+
+# e2e
+test-results
+playwright-report
+blob-report
+.cache
+
+.env
+_workfolder

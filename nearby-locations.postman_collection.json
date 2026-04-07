@@ -1,0 +1,389 @@
+{
+  "info": {
+    "name": "Nearby Locations API",
+    "_postman_id": "nearby-locations-api",
+    "description": "CRUD and geo-query endpoints for States and Cities in the Nearby Locations service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "stateId",
+      "value": "STATE_ID_HERE",
+      "type": "string"
+    },
+    {
+      "key": "cityId",
+      "value": "CITY_ID_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "States",
+      "item": [
+        {
+          "name": "List States",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/states",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "states"]
+            },
+            "description": "Returns all states."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "[{\"id\":\"uuid\",\"name\":\"Tehran\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}]"
+            }
+          ]
+        },
+        {
+          "name": "Get State by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/states/{{stateId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "states", "{{stateId}}"]
+            },
+            "description": "Returns a single state by its ID."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"id\":\"uuid\",\"name\":\"Tehran\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}"
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"state not found\"}"
+            }
+          ]
+        },
+        {
+          "name": "Create State",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tehran\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/states",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "states"]
+            },
+            "description": "Creates a new state. `name` is required."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"id\":\"uuid\",\"name\":\"Tehran\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}"
+            },
+            {
+              "name": "400 Bad Request",
+              "status": "Bad Request",
+              "code": 400,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"Key: 'CreateStateInput.Name' Error:Field validation for 'Name' failed on the 'required' tag\"}"
+            }
+          ]
+        },
+        {
+          "name": "Update State",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tehran Updated\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/states/{{stateId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "states", "{{stateId}}"]
+            },
+            "description": "Partially updates a state. All fields are optional."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"id\":\"uuid\",\"name\":\"Tehran Updated\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-02T00:00:00Z\"}"
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"state not found\"}"
+            }
+          ]
+        },
+        {
+          "name": "Delete State",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/states/{{stateId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "states", "{{stateId}}"]
+            },
+            "description": "Deletes a state by ID. Returns 204 No Content on success."
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "body": ""
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"state not found\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cities",
+      "item": [
+        {
+          "name": "List Cities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cities",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cities"],
+              "query": [
+                {
+                  "key": "state_id",
+                  "value": "{{stateId}}",
+                  "description": "Filter cities by state ID (optional)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns all cities. Optionally filter by `state_id` query param."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "[{\"id\":\"uuid\",\"name\":\"Tehran\",\"localName\":\"تهران\",\"stateId\":\"state-uuid\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\",\"pointWkt\":\"POINT(51.388974 35.689197)\"}]"
+            }
+          ]
+        },
+        {
+          "name": "Get City by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/{{cityId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cities", "{{cityId}}"]
+            },
+            "description": "Returns a single city by its ID."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"id\":\"uuid\",\"name\":\"Tehran\",\"localName\":\"تهران\",\"stateId\":\"state-uuid\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\",\"pointWkt\":\"POINT(51.388974 35.689197)\"}"
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"city not found\"}"
+            }
+          ]
+        },
+        {
+          "name": "Create City",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tehran\",\n  \"localName\": \"تهران\",\n  \"stateId\": \"{{stateId}}\",\n  \"pointWkt\": \"POINT(51.388974 35.689197)\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cities",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cities"]
+            },
+            "description": "Creates a new city. `name` and `stateId` are required. `localName` and `pointWkt` are optional (defaults to POINT(0 0))."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"id\":\"uuid\",\"name\":\"Tehran\",\"localName\":\"تهران\",\"stateId\":\"state-uuid\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\",\"pointWkt\":\"POINT(51.388974 35.689197)\"}"
+            },
+            {
+              "name": "400 Bad Request",
+              "status": "Bad Request",
+              "code": 400,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"Key: 'CreateCityInput.Name' Error:Field validation for 'Name' failed on the 'required' tag\"}"
+            }
+          ]
+        },
+        {
+          "name": "Update City",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tehran Updated\",\n  \"localName\": \"تهران\",\n  \"stateId\": \"{{stateId}}\",\n  \"pointWkt\": \"POINT(51.388974 35.689197)\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/{{cityId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cities", "{{cityId}}"]
+            },
+            "description": "Partially updates a city. All fields are optional."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"id\":\"uuid\",\"name\":\"Tehran Updated\",\"localName\":\"تهران\",\"stateId\":\"state-uuid\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-02T00:00:00Z\",\"pointWkt\":\"POINT(51.388974 35.689197)\"}"
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"city not found\"}"
+            }
+          ]
+        },
+        {
+          "name": "Delete City",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/{{cityId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cities", "{{cityId}}"]
+            },
+            "description": "Deletes a city by ID. Returns 204 No Content on success."
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "body": ""
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"city not found\"}"
+            }
+          ]
+        },
+        {
+          "name": "Get Closest Cities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/cities/closest?lat=35.689197&long=51.388974",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cities", "closest"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "35.689197",
+                  "description": "Latitude (required)"
+                },
+                {
+                  "key": "long",
+                  "value": "51.388974",
+                  "description": "Longitude (required; also accepted as lon)"
+                }
+              ]
+            },
+            "description": "Returns cities closest to the given coordinates. Both `lat` and `long` (or `lon`) are required. Responds with radiusKm and a ranked list of nearby cities with distanceKm and isInside fields."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"radiusKm\":30,\"items\":[{\"id\":\"uuid\",\"name\":\"Tehran\",\"localName\":\"تهران\",\"state\":{\"id\":\"state-uuid\",\"name\":\"Tehran Province\"},\"distanceKm\":2.5,\"isInside\":true}]}"
+            },
+            {
+              "name": "400 Bad Request - invalid lat",
+              "status": "Bad Request",
+              "code": 400,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"invalid lat\"}"
+            },
+            {
+              "name": "400 Bad Request - invalid long",
+              "status": "Bad Request",
+              "code": 400,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\"error\":\"invalid long\"}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

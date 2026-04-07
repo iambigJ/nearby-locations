@@ -1,0 +1,45 @@
+func main() {
+	// 1. Create our "prototype" folder structure.
+	// This could be loaded from a config file or built from a database.
+	// This is our expensive-to-create object.
+	originalFolder := &Folder{
+		Name: "Music",
+		Children: []Node{
+			&File{Name: "track1.mp3"},
+			&File{Name: "track2.wav"},
+			&Folder{
+				Name: "Classical",
+				Children: []Node{
+					&File{Name: "beethoven.mp3"},
+				},
+			},
+		},
+	}
+
+	fmt.Println("--- Printing Original Prototype Folder ---")
+	originalFolder.Print("  ")
+	fmt.Println("\n----------------------------------------\n")
+
+	// 2. Now, use the prototype to create a new folder.
+	// Instead of rebuilding it, we just clone it.
+	clonedFolder := originalFolder.Clone()
+
+	fmt.Println("--- Printing Cloned Folder ---")
+	clonedFolder.Print("  ")
+	fmt.Println("\n----------------------------------------\n")
+
+	// 3. Let's prove they are distinct objects.
+	// We'll modify the cloned folder and show the original is unchanged.
+	// To do this, we need to type-assert the cloned node back to a *Folder.
+	clonedFolderAsFolder, ok := clonedFolder.(*Folder)
+	if ok {
+		// Add a new file to the cloned folder
+		clonedFolderAsFolder.Children = append(clonedFolderAsFolder.Children, &File{Name: "new_track_in_clone.aac"})
+	}
+
+	fmt.Println("--- Printing Original (After Modifying Clone) ---")
+	originalFolder.Print("  ") // Unchanged!
+	fmt.Println("\n--- Printing Cloned (After Modification) ---")
+	clonedFolder.Print("  ")   // Has the new file!
+}
+

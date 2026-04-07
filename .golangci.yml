@@ -1,0 +1,182 @@
+version: "2"
+run:
+  modules-download-mode: mod
+  issues-exit-code: 0
+  tests: false
+
+output:
+  formats:
+    text:
+      path: stdout
+    code-climate:
+      path: /tmp/lint/out/gl-code-quality-report.json
+
+linters:
+  enable:
+    - staticcheck
+    - errcheck
+    - govet
+    - ineffassign
+    - containedctx
+    - durationcheck
+    - errname
+    - errorlint
+    - exhaustive
+    - gocheckcompilerdirectives
+    - goprintffuncname
+    - gosec
+    - interfacebloat
+    - lll
+    - mirror
+    - nakedret
+    - nilerr
+    - nilnil
+    - perfsprint
+    - prealloc
+    - predeclared
+    - protogetter
+    - reassign
+    - rowserrcheck
+    - unconvert
+    - wastedassign
+    - nonamedreturns
+  disable:
+    - unused
+  settings:
+    nonamedreturns:
+      report-error-in-defer: true
+    errcheck:
+      check-type-assertions: true
+      check-blank: false
+    exhaustive:
+      check:
+        - switch
+        - map
+      default-signifies-exhaustive: true
+    gosec:
+      includes:
+        - G101
+        - G109
+        - G115
+        - G201
+        - G202
+        - G203
+        - G204
+        - G303
+        - G404
+        - G501
+        - G505
+        - G601
+        - G602
+      severity: high
+      confidence: high
+    govet:
+      enable:
+        - appends
+        - atomic
+        - bools
+        - composites
+        - copylocks
+        - deepequalerrors
+        - defers
+        - errorsas
+        - hostport
+        - httpresponse
+        - ifaceassert
+        - loopclosure
+        - lostcancel
+        - nilfunc
+        - nilness
+        - printf 
+        - shift
+        - slog
+        - sortslice
+        - stringintconv
+        - tests
+        - unmarshal
+        - unreachable
+        - waitgroup
+    interfacebloat:
+      max: 7
+    lll:
+      line-length: 150
+    nakedret:
+      max-func-lines: 15
+    predeclared:
+      qualified-name: true
+    protogetter:
+      skip-files:
+        - vendor
+        - baldr/protobuf
+        - '*.pb.go'
+      skip-any-generated: true
+    staticcheck:
+      checks:
+        - all
+    wsl:
+      strict-append: true
+      allow-assign-and-anything: false
+      allow-multiline-assign: true
+      force-case-trailing-whitespace: 0
+      allow-trailing-comment: false
+      allow-separated-leading-comment: false
+      force-err-cuddling: true
+      error-variable-names:
+        - err
+        - pgErr
+      force-short-decl-cuddling: false
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - linters:
+          - lll
+        path: _test\.go
+      - linters:
+          - lll
+        path: pbook_fa\.go
+      - linters:
+          - lll
+        path: pbook_en\.go
+      - linters:
+          - staticcheck
+        text: ST1018
+        path: pbook_.*\.go
+    paths:
+      - .*_test.go
+      - vendor
+      - generated
+      - baldr/protobuf
+      - third_party$
+      - builtin$
+      - examples$
+
+severity:
+  # Use severity from: https://docs.codeclimate.com/docs/issues#issue-severity
+  default: minor
+  rules:
+    - linters:
+        - errcheck
+        - gofumpt
+        - govet
+        - ineffassign
+        - staticcheck
+      severity: critical
+      
+formatters:
+  enable:
+    - gofumpt
+  exclusions:
+    generated: lax
+    paths:
+      - .*_test.go
+      - vendor
+      - generated
+      - baldr/protobuf
+      - third_party$
+      - builtin$
+      - examples$
