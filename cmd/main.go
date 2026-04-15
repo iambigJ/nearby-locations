@@ -38,30 +38,26 @@ func main() {
 	addr := env.GetString("ADDR", ":8080")
 	grpcAddr := env.GetString("GRPC_ADDR", ":9090")
 
-	server := &http.Server{
+	httpServer := &http.Server{
 		Addr:    addr,
 		Handler: app.NewRouter(container),
 	}
 
-	// grpcListener, err := net.Listen("tcp", grpcAddr)
-	// if err != nil {
-	// 	log.Error("grpc listener failed", slog.String("addr", grpcAddr), slog.String("error", err.Error()))
-	// 	return
-	// }
-	// defer func() {
-	// 	if closeErr := grpcListener.Close(); closeErr != nil {
-	// 		log.Error("close grpc listener failed", slog.String("error", closeErr.Error()))
-	// 	}
-	// }()
+	grpcServer := app.NewGRPCServer(container)
 
 	go func() {
-		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Error("server error", slog.String("error", err.Error()))
+		if err := httpServer.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			log.Error("http server error", slog.String("error", err.Error()))
 			stop()
 		}
 	}()
 
-	
+	go func() {
+		if err := app.ServeGRPC(grpcServer, grpcAddr, log); err != nil {
+			log.Error("grpc server error", slog.String("error", err.Error()))
+			stop()
+		}
+	}()
 
 	log.Info("server started", slog.String("http_addr", addr), slog.String("grpc_addr", grpcAddr))
 
@@ -70,8 +66,10 @@ func main() {
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	if err := server.Shutdown(shutdownCtx); err != nil {
-		log.Error("shutdown server failed", slog.String("error", err.Error()))
+	grpcServer.GracefulStop()
+
+	if err := httpServer.Shutdown(shutdownCtx); err != nil {
+		log.Error("shutdown http server failed", slog.String("error", err.Error()))
 	} else {
 		log.Info("server shutdown gracefully")
 	}

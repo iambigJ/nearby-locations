@@ -1,0 +1,130 @@
+syntax = "proto3";
+
+package nearby_locations;
+
+option go_package = "nearby-locations/grpc/pb";
+
+import "google/protobuf/timestamp.proto";
+
+// ─── State ───────────────────────────────────────────────────────────────────
+
+message State {
+  string id   = 1;
+  string name = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp updated_at = 4;
+}
+
+message ListStatesRequest {}
+
+message ListStatesResponse {
+  repeated State states = 1;
+}
+
+message GetStateRequest {
+  string id = 1;
+}
+
+message CreateStateRequest {
+  string name = 1;
+}
+
+message UpdateStateRequest {
+  string          id   = 1;
+  optional string name = 2;
+}
+
+message DeleteStateRequest {
+  string id = 1;
+}
+
+message DeleteStateResponse {}
+
+service StateService {
+  rpc ListStates  (ListStatesRequest)  returns (ListStatesResponse);
+  rpc GetState    (GetStateRequest)    returns (State);
+  rpc CreateState (CreateStateRequest) returns (State);
+  rpc UpdateState (UpdateStateRequest) returns (State);
+  rpc DeleteState (DeleteStateRequest) returns (DeleteStateResponse);
+}
+
+// ─── City ────────────────────────────────────────────────────────────────────
+
+message City {
+  string          id         = 1;
+  string          name       = 2;
+  optional string local_name = 3;
+  string          state_id   = 4;
+  string          point_wkt  = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message ListCitiesRequest {
+  optional string state_id = 1;
+  int32           limit    = 2;
+  int32           page     = 3;
+}
+
+message ListCitiesResponse {
+  repeated City cities = 1;
+}
+
+message GetCityRequest {
+  string id = 1;
+}
+
+message CreateCityRequest {
+  string          name       = 1;
+  optional string local_name = 2;
+  string          state_id   = 3;
+  optional string point_wkt  = 4;
+}
+
+message UpdateCityRequest {
+  string          id         = 1;
+  optional string name       = 2;
+  optional string local_name = 3;
+  optional string state_id   = 4;
+  optional string point_wkt  = 5;
+}
+
+message DeleteCityRequest {
+  string id = 1;
+}
+
+message DeleteCityResponse {}
+
+// ─── Closest cities ──────────────────────────────────────────────────────────
+
+message GetClosestCitiesRequest {
+  double lat  = 1;
+  double long = 2;
+}
+
+message ClosestStateInfo {
+  string id   = 1;
+  string name = 2;
+}
+
+message ClosestCity {
+  string           id          = 1;
+  string           name        = 2;
+  optional string  local_name  = 3;
+  ClosestStateInfo state       = 4;
+  double           distance_km = 5;
+  bool             is_inside   = 6;
+}
+
+message GetClosestCitiesResponse {
+  double               radius_km = 1;
+  repeated ClosestCity items     = 2;
+}
+
+service CityService {
+  rpc ListCities       (ListCitiesRequest)       returns (ListCitiesResponse);
+  rpc GetCity          (GetCityRequest)          returns (City);
+  rpc CreateCity       (CreateCityRequest)       returns (City);
+  rpc UpdateCity       (UpdateCityRequest)       returns (City);
+  rpc DeleteCity       (DeleteCityRequest)       returns (DeleteCityResponse);
+  rpc GetClosestCities (GetClosestCitiesRequest) returns (GetClosestCitiesResponse);
+}
