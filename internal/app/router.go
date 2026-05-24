@@ -10,9 +10,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func customRecovery(c *gin.Context, err any) {
-	c.JSON(501, "internal server error")
-}
 
 func NewRouter(c *Container) *gin.Engine {
 	stateContainer := state.NewStateContainer(c.PG, c.Redis, c.Log)
